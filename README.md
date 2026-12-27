@@ -1,5 +1,7 @@
 # Annelies Agent
 
+![Annelies Logo](anne/logo.png)
+
 Annelies is a PC AI companion and live VTuber by Androe and Anne AI Agent Lab.
 
 She reads live chat, answers questions, curhat, and speaks Indonesian, Sundanese, Dutch, Mandarin, Arabic, and global languages. Face and kawaii voice are locked, outfit is free, installer may rename their own AI agent instance. Annelies remains the product of Androe and Anne AI Agent Lab.
