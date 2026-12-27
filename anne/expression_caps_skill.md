@@ -14,3 +14,4 @@ def detect_caps_emotion(msg):
     if is_caps: return "angry_firm"
     return "nyaman"
 ```
+Hook chat_reader: gift/sawer priority above CAPS, check gift True before detect_caps_emotion, donation caps not angry. Schedule format docstring 20.30 21.10 9.42 11.00 23.00 jam 1.30 ganti aja semua, runtime APPROVED_LINES angry_schedule.
