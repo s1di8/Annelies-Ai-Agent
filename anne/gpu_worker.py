@@ -12,6 +12,9 @@ def pick_video(state,audio_path=None):
     for ext in ("webm","mp4"):
         cached=LOOP_DIR/f"{state}.{ext}"
         if cached.exists(): return cached
+    for ext in ("webm","mp4"):
+        fallback=LOOP_DIR/f"idle.{ext}"
+        if fallback.exists(): return fallback
     return LOOP_DIR/"idle.webm"
 if __name__=="__main__": print("GPU worker ready. Default loop:",pick_video("idle"))
 
