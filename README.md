@@ -24,3 +24,16 @@ She reads live chat, answers questions, curhat, and speaks Indonesian, Sundanese
 Clone repo, read anne/install_terminal.md, download weights on GPU PC, OBS capture Anne window only, owner holds stream key.
 
 Androe and Anne
+
+## Cara Install di PC
+
+1. Clone repo: `git clone https://github.com/s1di8/Annelies-Ai-Agent.git`
+2. Masuk folder: `cd Annelies-Ai-Agent/anne`
+3. Bikin venv: `python3 -m venv .venv` lalu aktifkan.
+4. Versi ringan Celeron/Athlon: PNGTuber rig, kedip, mulut ikut suara, OBS capture window Anne.
+5. Versi GPU: clone LivePortrait, SadTalker, JoyVASA, download weights sesuai anne/weights.md.
+6. Copy anne/live_user.example.json, isi username TikTok/YouTube/Facebook/Instagram sendiri.
+7. Stream key simpan di .env lokal, jangan commit ke repo.
+8. OBS capture window Anne saja, AI label nyala, live curhatan.
+
+Nama AI agent boleh diganti installer. Annelies produk Androe and Anne AI Agent Lab.
