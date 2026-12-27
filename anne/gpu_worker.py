@@ -9,8 +9,10 @@ def pick_video(state,audio_path=None):
     if audio_path and os.path.exists(audio_path):
         out_mp4=OUT_DIR/f"talk_{state}.mp4"
         if out_mp4.exists(): return out_mp4
-    cached=LOOP_DIR/f"{state}.mp4"
-    return cached if cached.exists() else LOOP_DIR/"idle.mp4"
+    for ext in ("webm","mp4"):
+        cached=LOOP_DIR/f"{state}.{ext}"
+        if cached.exists(): return cached
+    return LOOP_DIR/"idle.webm"
 if __name__=="__main__": print("GPU worker ready. Default loop:",pick_video("idle"))
 
 def pick_from_event(event,audio_path=None):
