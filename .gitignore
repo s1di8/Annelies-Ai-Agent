@@ -9,3 +9,10 @@ weights/
 __pycache__/
 .venv/
 outputs/
+anne/.env
+**/__pycache__/
+*.safetensors
+*.bin
+*.log
+.DS_Store
+Thumbs.db
