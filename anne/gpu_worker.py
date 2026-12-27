@@ -12,3 +12,8 @@ def pick_video(state,audio_path=None):
     cached=LOOP_DIR/f"{state}.mp4"
     return cached if cached.exists() else LOOP_DIR/"idle.mp4"
 if __name__=="__main__": print("GPU worker ready. Default loop:",pick_video("idle"))
+
+def pick_from_event(event,audio_path=None):
+    # gift/sawer priority above caps
+    state="gift" if event.get("type") in ("gift","sawer") else event.get("type","idle")
+    return pick_video(state,audio_path)
