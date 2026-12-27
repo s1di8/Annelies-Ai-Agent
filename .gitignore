@@ -1,0 +1,11 @@
+.env
+*.key
+*.pem
+stream_key*
+models/
+weights/
+*.onnx
+*.pth
+__pycache__/
+.venv/
+outputs/
