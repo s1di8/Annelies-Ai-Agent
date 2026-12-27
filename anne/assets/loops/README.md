@@ -8,3 +8,4 @@ Expected files:
 
 If the GPU worker is offline, pick_video falls back to these local loops so the stream does not die.
 Binary mp4 files are local cache assets and may not be committed to GitHub.
+Approved blink 2026-12-27: use Anne avatar idle animation from the app, natural eye blink at loop end. Zip v3 assets.
