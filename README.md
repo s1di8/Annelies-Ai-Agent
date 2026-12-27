@@ -39,4 +39,6 @@ She reads live chat, answers questions, curhat, and speaks Indonesian, Sundanese
 7. Keep stream key in local .env, never commit to repo.
 8. OBS capture Anne window only, AI label on, live curhatan.
 
+Status and planned work: see anne/STATUS.md.
+
 Androe and Anne
