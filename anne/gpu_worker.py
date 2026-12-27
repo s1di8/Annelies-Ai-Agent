@@ -1,5 +1,14 @@
-# GPU motion 3 paths, HP trigger webhook, worker Colab/Kaggle/PC GPU
-def idle_loop(): return {"type":"idle_loop","file":"idle.mp4","loop":True}
-def expression_clip(state): return {"type":"expression","state":state,"file":f"{state}.mp4"}
-def talking_clip(image,audio_wav): return {"type":"talking","image":image,"audio":audio_wav,"engine":"LivePortrait+SadTalker/JoyVASA","output":"talking.mp4"}
-if __name__=="__main__": print(idle_loop(),expression_clip("gift"),talking_clip("anne.png","tts.wav"))
+import os
+from pathlib import Path
+BASE_DIR=Path(__file__).resolve().parent
+LOOP_DIR=BASE_DIR/"assets"/"loops"
+OUT_DIR=BASE_DIR/"outputs"
+OUT_DIR.mkdir(parents=True,exist_ok=True)
+def pick_video(state,audio_path=None):
+    state=(state or "idle").lower()
+    if audio_path and os.path.exists(audio_path):
+        out_mp4=OUT_DIR/f"talk_{state}.mp4"
+        if out_mp4.exists(): return out_mp4
+    cached=LOOP_DIR/f"{state}.mp4"
+    return cached if cached.exists() else LOOP_DIR/"idle.mp4"
+if __name__=="__main__": print("GPU worker ready. Default loop:",pick_video("idle"))
