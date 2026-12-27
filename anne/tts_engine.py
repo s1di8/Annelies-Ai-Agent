@@ -3,7 +3,8 @@ import hashlib, shutil, subprocess
 BASE_DIR=Path(__file__).resolve().parent
 AUDIO_ASSET_DIR=BASE_DIR/"assets"/"audio"
 OUT_AUDIO_DIR=BASE_DIR/"outputs"/"audio"; OUT_AUDIO_DIR.mkdir(parents=True,exist_ok=True)
-REF_AUDIO={"rpg":AUDIO_ASSET_DIR/"lalalala_2026-12-27.wav","idle":AUDIO_ASSET_DIR/"krik_krik_2026-12-27.wav"}
+REF_AUDIO={k:AUDIO_ASSET_DIR/f"{k}_2026-12-27.wav" for k in ["gift","sawer","capek","shock","marah","panik","sedih","bawel","nyaman"]}
+REF_AUDIO.update({"rpg":AUDIO_ASSET_DIR/"lalalala_2026-12-27.wav","idle":AUDIO_ASSET_DIR/"krik_krik_2026-12-27.wav"})
 def synthesize(text,state="nyaman",style="kawaii_soft",speed=1.0,piper_model=None):
     ref=REF_AUDIO.get((state or "").lower())
     if ref and ref.exists():
