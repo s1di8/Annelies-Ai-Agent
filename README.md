@@ -9,7 +9,7 @@ She reads live chat, answers questions, curhat, and speaks Indonesian, Sundanese
 ## Features
 - Live TikTok, YouTube, Facebook, Instagram, any user, stream key local
 - Chat reader, Q&A, curhatan, no promotion, AI label on
-- Expressions: panic, surprised, sad, angry firm, huh ngeyel, happy donation slow, bawel peduli, tired aiya
+- Expressions: panic, shock oh noo, sad, angry fast firm, huh ngeyel, happy donation kawaii, bawel peduli, tired nyaa, comfortable kawaii, shooter teasing, MMORPG lalala, idle cricket, gift banner auto thank you, interactive APK/PWA
 - PC companion: quiet gaming, teasing to lift spirit, gore warning, private tabs hidden
 - Security first: no secrets in repo, verify official links, filter scam chat
 - Trading skill paper only, meme scalping, altcoins never BTC
