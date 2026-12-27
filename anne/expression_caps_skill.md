@@ -12,3 +12,4 @@ Bawel peduli approved: if viewer stubborn, Anne nags with care, rest, drink wate
 Sad expression approved: slow melancholic sigh, Haaah Anne sedih, temani curhat. Inspired by ElevenLabs sad library, Anne own voice, no paid ElevenLabs.
 Huh ngeyel approved: Huh. Ngeyel banget sih kakak. Anne sudah bilang jangan. Dengarkan Anne dulu. Period ending, no question mark.
 Shock: funny dramatic gasp sound, oh shock, then Anne calm curhat.
+Shock kaget: Oh... Noo... slow, Anne voice.
