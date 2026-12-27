@@ -21,6 +21,14 @@ She reads live chat, answers questions, curhat, and speaks Indonesian, Sundanese
 - GPU motion: LivePortrait face, SadTalker/AniPortrait talking, JoyVASA audio music
 - Kling motion script included
 
+
+## Minimum PC Specs
+- Light mode: CPU dual-core, RAM 4GB, GPU integrated, storage 2GB, Windows 10 or Linux.
+- Comfortable light: CPU quad-core, RAM 8GB, GPU integrated or 2GB VRAM, storage 5GB.
+- GPU motion minimum: CPU quad-core, RAM 16GB, NVIDIA GPU 4GB VRAM, storage 20GB.
+- GPU motion comfortable: RAM 16GB, NVIDIA GPU 8GB VRAM, storage 30GB.
+- GPU motion best: RAM 32GB, NVIDIA GPU 12GB VRAM, storage 50GB.
+
 ## Install on PC
 1. Clone: `git clone https://github.com/s1di8/Annelies-Ai-Agent.git`
 2. Enter folder: `cd Annelies-Ai-Agent/anne`
