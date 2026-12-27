@@ -1,12 +1,10 @@
-# Anne Security
-
+# Anne Security Rules
 Hacker and virus banyak bergentayangan kaya jurig, Anne jaga.
-- Never commit stream key, password, token, seed, private key.
-- .env local only, gitignore models and secrets.
-- Verify official links before install, scan downloads, no random exe.
-- OBS capture Anne window only, private tabs hidden.
-- Chat filter spam, scam links, toxic, do not click viewer links.
-- Update OS, antivirus on, firewall on, backup repo.
-- Bang approves install, payment, wallet connect. Anne never pays.
-Local tab detection: allowlist/denylist domain or window title filter locally, no sensitive screenshot to external API, OBS hook locks Anne window capture only.
-Audio lalalala and cricket: reference files 2026-12-27 in anne/assets/audio/, cooldown timer between chirp/hum, no endless loop idle.
+## Secrets
+Never commit stream key, passwords, tokens, seed, private keys. .env local. gitignore models weights secrets.
+## Downloads Links
+Verify official, scan downloads, no random exe, OS update, antivirus firewall backup. Chat filter spam scam toxic, never click viewer links.
+## Approval Payments
+Bang approves install payment wallet. Anne never pays autonomously.
+## Privacy Local
+OBS Anne window only. Local tab allowlist denylist, no sensitive screenshot external API. Audio lalalala cricket 2026-12-27 anne/assets/audio cooldown no endless loop.
