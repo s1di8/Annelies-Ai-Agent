@@ -1,2 +1,20 @@
-# TTS text to wav placeholder local free, expression tone
-def synth(text,state="nyaman",out="outputs/tts.wav"): return {"text":text,"state":state,"wav":out}
+from pathlib import Path
+import hashlib, shutil, subprocess
+BASE_DIR=Path(__file__).resolve().parent
+AUDIO_ASSET_DIR=BASE_DIR/"assets"/"audio"
+OUT_AUDIO_DIR=BASE_DIR/"outputs"/"audio"; OUT_AUDIO_DIR.mkdir(parents=True,exist_ok=True)
+REF_AUDIO={"rpg":AUDIO_ASSET_DIR/"lalalala_2026-12-27.wav","idle":AUDIO_ASSET_DIR/"krik_krik_2026-12-27.wav"}
+def synthesize(text,state="nyaman",style="kawaii_soft",speed=1.0,piper_model=None):
+    ref=REF_AUDIO.get((state or "").lower())
+    if ref and ref.exists():
+        dst=OUT_AUDIO_DIR/f"ref_{ref.name}"
+        if not dst.exists(): shutil.copy2(ref,dst)
+        return dst
+    if not (text or "").strip(): return None
+    digest=hashlib.sha1(f"{text}|{style}|{speed}".encode()).hexdigest()[:12]
+    out=OUT_AUDIO_DIR/f"anne_{style}_{digest}.wav"
+    if out.exists(): return out
+    if piper_model and shutil.which("piper"):
+        proc=subprocess.run(["piper","--model",piper_model,"--output_file",str(out)],input=text.encode(),capture_output=True)
+        if proc.returncode==0 and out.exists(): return out
+    return None
