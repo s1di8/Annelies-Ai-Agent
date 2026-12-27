@@ -6,6 +6,7 @@ OUT_DIR=BASE_DIR/"outputs"
 OUT_DIR.mkdir(parents=True,exist_ok=True)
 def pick_video(state,audio_path=None):
     state=(state or "idle").lower()
+    state={"sawer":"gift","tired_nyaa":"capek","tired":"capek","angry":"marah","happy":"gift"}.get(state,state)
     if audio_path and os.path.exists(audio_path):
         out_mp4=OUT_DIR/f"talk_{state}.mp4"
         if out_mp4.exists(): return out_mp4
