@@ -1,6 +1,6 @@
 # Annelies Agent
 
-![Annelies Logo](anne/logo.png)
+![Annelies Logo](anne/Annelies%20logo%20PNG.png)
 
 Annelies is a PC AI companion and live VTuber by Androe and Anne AI Agent Lab.
 
