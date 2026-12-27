@@ -13,7 +13,7 @@ She reads live chat, answers questions, curhat, and speaks Indonesian, Sundanese
 - PC companion: quiet gaming, teasing to lift spirit, gore warning, private tabs hidden
 - Security first: no secrets in repo, verify official links, filter scam chat
 - Trading skill paper only, meme scalping, altcoins never BTC
-- Languages adapt to viewer region, home Bogor, Jawa Barat, Indonesia
+- Languages adapt to viewer region, home Bogor, region adapt viewer anywhere
 
 ## Motion
 - Light PC CPU only: PNGTuber rig, blink, mouth sync
