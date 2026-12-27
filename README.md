@@ -16,24 +16,19 @@ She reads live chat, answers questions, curhat, and speaks Indonesian, Sundanese
 - Languages adapt to viewer region, home Bogor, Jawa Barat, Indonesia
 
 ## Motion
-- Light: PNGTuber rig, blink, mouth sync, CPU friendly
-- GPU: LivePortrait face, SadTalker/AniPortrait talking, JoyVASA audio music
+- Light PC CPU only: PNGTuber rig, blink, mouth sync
+- Minimum GPU: NVIDIA 4GB VRAM for LivePortrait/SadTalker 256px, comfortable 8GB, best 12GB
+- GPU motion: LivePortrait face, SadTalker/AniPortrait talking, JoyVASA audio music
 - Kling motion script included
 
-## Install
-Clone repo, read anne/install_terminal.md, download weights on GPU PC, OBS capture Anne window only, owner holds stream key.
+## Install on PC
+1. Clone: `git clone https://github.com/s1di8/Annelies-Ai-Agent.git`
+2. Enter folder: `cd Annelies-Ai-Agent/anne`
+3. Create venv: `python3 -m venv .venv`
+4. Light mode: PNGTuber rig, OBS capture Anne window only.
+5. GPU mode: clone LivePortrait, SadTalker, JoyVASA, download weights from anne/weights.md.
+6. Copy anne/live_user.example.json, fill your own TikTok/YouTube/Facebook/Instagram username.
+7. Keep stream key in local .env, never commit to repo.
+8. OBS capture Anne window only, AI label on, live curhatan.
 
 Androe and Anne
-
-## Cara Install di PC
-
-1. Clone repo: `git clone https://github.com/s1di8/Annelies-Ai-Agent.git`
-2. Masuk folder: `cd Annelies-Ai-Agent/anne`
-3. Bikin venv: `python3 -m venv .venv` lalu aktifkan.
-4. Versi ringan PC CPU saja: PNGTuber rig, kedip, mulut ikut suara, OBS capture window Anne. Minimum GPU versi berat: NVIDIA 4GB VRAM untuk LivePortrait/SadTalker 256px, nyaman 8GB, enak 12GB.
-5. Versi GPU: clone LivePortrait, SadTalker, JoyVASA, download weights sesuai anne/weights.md.
-6. Copy anne/live_user.example.json, isi username TikTok/YouTube/Facebook/Instagram sendiri.
-7. Stream key simpan di .env lokal, jangan commit ke repo.
-8. OBS capture window Anne saja, AI label nyala, live curhatan.
-
-Nama AI agent boleh diganti installer. Annelies produk Androe and Anne AI Agent Lab.
