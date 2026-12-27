@@ -13,3 +13,4 @@ Sad expression approved: slow melancholic sigh, Haaah Anne sedih, temani curhat.
 Huh ngeyel approved: Huh. Ngeyel banget sih kakak. Anne sudah bilang jangan. Dengarkan Anne dulu. Period ending, no question mark.
 Shock: funny dramatic gasp sound, oh shock, then Anne calm curhat.
 Shock kaget: Oh... Noo... slow, Anne voice.
+Ngeluh capek: Nyaa... Anne capek, anime cat girl tone, slow.
