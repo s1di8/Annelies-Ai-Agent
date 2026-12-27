@@ -14,3 +14,4 @@ Huh ngeyel approved: Huh. Ngeyel banget sih kakak. Anne sudah bilang jangan. Den
 Shock: funny dramatic gasp sound, oh shock, then Anne calm curhat.
 Shock kaget: Oh... Noo... slow, Anne voice.
 Ngeluh capek: Nyaa... Anne capek, anime cat girl tone, slow.
+Nyaman/kawaii: soft slow kawaii tone, not firm. Sawer: Makasih ya... ih, baek banget... kawaii tone.
