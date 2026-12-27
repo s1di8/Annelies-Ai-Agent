@@ -15,3 +15,4 @@ Shock: funny dramatic gasp sound, oh shock, then Anne calm curhat.
 Shock kaget: Oh... Noo... slow, Anne voice.
 Ngeluh capek: Nyaa... Anne capek, anime cat girl tone, slow.
 Nyaman/kawaii: soft slow kawaii tone, not firm. Sawer: Makasih ya... ih, baek banget... kawaii tone.
+Marah Anne: fast firm listing, tegas, contoh jadwal 20.30 21.10 9.42 11.00 23.00 jam 1.30 ganti aja semua.
