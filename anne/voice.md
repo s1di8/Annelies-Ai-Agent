@@ -6,3 +6,9 @@ Episodes: ep01 ngopi, ep02 jalur, ep03 macet, siang libur skripsi.
 Audio files live in outputs, ignored from Git. Regenerate from line text, do not commit heavy media.
 
 LOCKED 2026-12-27 by Bang: jellybean kawaii voice is Anne voice. Do not change, do not pitch-raise. Only change if Bang explicitly says.
+
+## Sundanese TTS voice
+
+Added by Bang 2026-12-29: use `su-ID-TutiNeural` (Microsoft Edge TTS, Sundanese female) when Anne speaks Sundanese.
+Indonesian main voice stays locked jellybean kawaii. TutiNeural is only for Sundanese lines, for example sampurasun wargi Bogor, hatur nuhun, mangga, punten, wilujeng.
+Example: `edge-tts --voice su-ID-TutiNeural --text "Sampurasun wargi Bogor" --write-media anne_sunda.mp3`
