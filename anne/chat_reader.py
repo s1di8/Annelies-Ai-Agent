@@ -7,11 +7,14 @@ def is_spam(msg):
     return True if not text else any(re.search(p,text) for p in SPAM_PATTERNS)
 def adapt_language(msg,region="id"):
     text=(msg or "").lower()
-    if region=="en" or any(w in text.split() for w in ("hi","hello","hey","pls","why")): return "en"
-    if region=="su" or any(w in text.split() for w in ("kumaha","mangga","punten","nuhun","sae")): return "su"
+    words=re.findall(r"\w+",text)
+    if region=="en" or any(w in words for w in ("hi","hello","hey","pls","why")): return "en"
+    if region=="su" or any(w in words for w in ("kumaha","mangga","punten","nuhun","sae")): return "su"
     return "id"
 def handle(user,msg,gift=False,platform="tiktok",region="id"):
-    clean_user=(user or "viewer").strip(); clean_msg=" ".join((msg or "").split())
+    clean_user=(user or "").strip()[:25]
+    if not clean_user or is_spam(clean_user): clean_user="kakak"
+    clean_msg=" ".join((msg or "").split())
     if gift:
         reply=f"Makasih ya {clean_user} giftnya, ih baek banget"; event={"platform":platform,"user":clean_user,"type":"gift","reply":reply,"ai_label":True}; chat_queue.append(event); return event
     if is_spam(clean_msg): return {"platform":platform,"user":clean_user,"type":"filtered","reply":None,"ai_label":True}
