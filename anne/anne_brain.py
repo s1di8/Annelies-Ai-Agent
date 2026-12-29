@@ -40,9 +40,9 @@ def anne_reply(user, msg, lang="id", fallback=None):
         "model": model,
         "messages": [
             {"role": "system", "content": ANNE_SYSTEM},
-            {"role": "user", "content": f"Penonton {user} ({lang}): {msg}"},
+            {"role": "user", "content": f"Penonton {user} ({lang}): {msg[:200]}"},
         ],
-        "max_tokens": 120,
+        "max_tokens": 1000,
         "temperature": 0.8,
     }).encode()
     req = urllib.request.Request(
@@ -54,7 +54,8 @@ def anne_reply(user, msg, lang="id", fallback=None):
             data = json.load(r)
         text = data["choices"][0]["message"]["content"].strip()
         return text or (fallback or f"Halo {user}, Anne baca ya: {msg}")
-    except Exception:
+    except Exception as e:
+        print("[AI ERROR]", e)
         return fallback or f"Halo {user}, Anne baca ya: {msg}"
 
 if __name__ == "__main__":
