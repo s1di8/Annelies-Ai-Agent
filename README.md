@@ -42,3 +42,8 @@ She reads live chat, answers questions, curhat, and speaks Indonesian, Sundanese
 Status and planned work: see anne/STATUS.md.
 
 Androe and Anne
+
+## Donations for updates
+
+If you want to donate to support Annelies updates, you can contact Androe (Bang) directly.
+Donations help fund updates, testing, and keeping Annelies improving for everyone.
