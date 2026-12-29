@@ -2,6 +2,7 @@ import queue, shutil, subprocess, threading, time
 from anne_brain import anne_reply
 from chat_reader import handle, chat_queue, is_spam
 from anne_light import trigger_expression
+from tts_engine import synthesize
 
 inbox = queue.Queue()
 
@@ -15,14 +16,11 @@ def baca_input():
         if teks == "exit":
             break
 
-def ngomong(teks):
+def ngomong(teks, state=""):
     print("Anne:", teks)
-    if shutil.which("edge-tts") and shutil.which("mpv"):
-        ok = subprocess.run(["edge-tts", "--voice", "id-ID-GadisNeural",
-            "--pitch=+8Hz", "--rate=-8%", "--text", teks,
-            "--write-media", "anne.mp3"]).returncode == 0
-        if ok:
-            subprocess.run(["mpv", "--really-quiet", "anne.mp3"])
+    path = synthesize(teks, state=state)
+    if path and shutil.which("mpv"):
+        subprocess.run(["mpv", "--really-quiet", str(path)])
 
 def proses(teks):
     gift = teks.startswith("gift:")
@@ -52,10 +50,10 @@ while True:
             jawab = anne_reply(event["user"], event["msg"], event["lang"], jawab)
             if is_spam(jawab):
                 jawab = "Hehe, Anne skip dulu yang itu ya."
-        ngomong(jawab)
+        ngomong(jawab, "gift" if event["type"] == "gift" else "")
         terakhir = time.monotonic()
     elif time.monotonic() - terakhir >= 180:
-        ngomong(trigger_expression("idle"))
+        ngomong(trigger_expression("idle"), "idle")
         terakhir = time.monotonic()
 
     time.sleep(0.1)
