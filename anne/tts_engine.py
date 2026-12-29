@@ -21,7 +21,7 @@ def synthesize(text,state="",style="kawaii_soft",speed=0.92,piper_model=None):
         mp3=out.with_suffix(".mp3")
         if mp3.exists(): return mp3
         rate=f"{int(round((speed-1)*100)):+d}%"
-        proc=subprocess.run(["edge-tts","--voice",EDGE_TTS_VOICES[lang],f"--rate={rate}","--pitch=+8Hz","--text",text,"--write-media",str(mp3)],capture_output=True)  # style has no edge-tts equivalent, metadata only
+        proc=subprocess.run(["edge-tts","--voice",EDGE_TTS_VOICES[lang],f"--rate={rate}","--pitch=+20Hz","--text",text,"--write-media",str(mp3)],capture_output=True)  # style has no edge-tts equivalent, metadata only
         if proc.returncode==0 and mp3.exists(): return mp3
     if piper_model and shutil.which("piper"):
         proc=subprocess.run(["piper","--model",piper_model,"--output_file",str(out)],input=text.encode(),capture_output=True)
