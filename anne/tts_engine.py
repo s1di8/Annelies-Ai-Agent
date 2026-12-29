@@ -1,5 +1,7 @@
 from pathlib import Path
-import hashlib, shutil, subprocess
+import hashlib, json, os, shutil, subprocess, urllib.request
+FISH_REFERENCE_ID=os.environ.get('ANNE_FISH_REFERENCE_ID','bf88fefa580c494d88f2c186e8a1e992')
+FISH_API_KEY=os.environ.get('ANNE_FISH_API_KEY','')
 BASE_DIR=Path(__file__).resolve().parent
 AUDIO_ASSET_DIR=BASE_DIR/"assets"/"audio"
 OUT_AUDIO_DIR=BASE_DIR/"outputs"/"audio"; OUT_AUDIO_DIR.mkdir(parents=True,exist_ok=True)
@@ -16,6 +18,13 @@ def synthesize(text,state="",style="kawaii_soft",speed=0.92,piper_model=None):
     digest=hashlib.sha1(f"{text}|{style}|{speed}".encode()).hexdigest()[:12]
     out=OUT_AUDIO_DIR/f"anne_{style}_{digest}.wav"
     if out.exists(): return out
+    if FISH_API_KEY:
+        try:
+            req=urllib.request.Request('https://api.fish.audio/v1/tts',data=json.dumps({'text':text,'reference_id':FISH_REFERENCE_ID,'format':'mp3'}).encode(),headers={'Authorization':f'Bearer {FISH_API_KEY}','Content-Type':'application/json','model':'s2-pro'})
+            mp3=out.with_suffix('.mp3')
+            with urllib.request.urlopen(req,timeout=30) as r: mp3.write_bytes(r.read())
+            if mp3.exists() and mp3.stat().st_size>0: return mp3
+        except Exception as e: print('[FISH ERROR]',e)
     lang={"sunda":"su","sundanese":"su","su":"su","dutch":"nl","belanda":"nl","nl":"nl","english":"en","inggris":"en","en":"en"}.get(style,"id")
     if shutil.which("edge-tts"):
         mp3=out.with_suffix(".mp3")
