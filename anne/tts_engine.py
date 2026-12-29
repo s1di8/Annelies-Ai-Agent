@@ -4,7 +4,7 @@ BASE_DIR=Path(__file__).resolve().parent
 AUDIO_ASSET_DIR=BASE_DIR/"assets"/"audio"
 OUT_AUDIO_DIR=BASE_DIR/"outputs"/"audio"; OUT_AUDIO_DIR.mkdir(parents=True,exist_ok=True)
 REF_AUDIO={k:AUDIO_ASSET_DIR/f"{k}_2026-12-27.wav" for k in ["gift","sawer","capek","shock","marah","panik","sedih","bawel","nyaman"]}
-EDGE_TTS_VOICES={"id":"id-ID-GadisNeural","su":"su-ID-TutiNeural","nl":"nl-NL-ColetteNeural","en":"en-US-AriaNeural"}
+EDGE_TTS_VOICES={"id":"id-ID-GadisNeural","su":"su-ID-TutiNeural","nl":"nl-NL-FennaNeural","en":"en-US-AvaMultilingualNeural"}
 REF_AUDIO.update({"rpg":AUDIO_ASSET_DIR/"lalalala_2026-12-27.wav","idle":AUDIO_ASSET_DIR/"krik_krik_2026-12-27.wav"})
 def synthesize(text,state="nyaman",style="kawaii_soft",speed=1.0,piper_model=None):
     ref=REF_AUDIO.get((state or "").lower())
@@ -16,7 +16,7 @@ def synthesize(text,state="nyaman",style="kawaii_soft",speed=1.0,piper_model=Non
     digest=hashlib.sha1(f"{text}|{style}|{speed}".encode()).hexdigest()[:12]
     out=OUT_AUDIO_DIR/f"anne_{style}_{digest}.wav"
     if out.exists(): return out
-    lang="su" if style in ("sunda","sundanese","su") else "id"
+    lang={"sunda":"su","sundanese":"su","su":"su","dutch":"nl","belanda":"nl","nl":"nl","english":"en","inggris":"en","en":"en"}.get(style,"id")
     if shutil.which("edge-tts"):
         mp3=out.with_suffix(".mp3")
         proc=subprocess.run(["edge-tts","--voice",EDGE_TTS_VOICES[lang],"--text",text,"--write-media",str(mp3)],capture_output=True)

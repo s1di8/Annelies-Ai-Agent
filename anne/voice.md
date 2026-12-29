@@ -12,3 +12,13 @@ LOCKED 2026-12-27 by Bang: jellybean kawaii voice is Anne voice. Do not change, 
 Added by Bang 2026-12-29: use `su-ID-TutiNeural` (Microsoft Edge TTS, Sundanese female) when Anne speaks Sundanese.
 Indonesian main voice stays locked jellybean kawaii. TutiNeural is only for Sundanese lines, for example sampurasun wargi Bogor, hatur nuhun, mangga, punten, wilujeng.
 Example: `edge-tts --voice su-ID-TutiNeural --text "Sampurasun wargi Bogor" --write-media anne_sunda.mp3`
+
+## Edge TTS voices by language
+
+Set by Bang 2026-12-29:
+- Indonesian: `id-ID-GadisNeural`
+- Sundanese: `su-ID-TutiNeural`
+- Dutch: `nl-NL-FennaNeural`
+- English: `en-US-AvaMultilingualNeural`
+
+Main locked Anne voice stays jellybean kawaii. These Edge TTS voices are the local fallback by language.
