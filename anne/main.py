@@ -23,7 +23,8 @@ def ngomong(teks, state=""):
         subprocess.run(["mpv", "--really-quiet", str(path)])
 
 def proses(teks):
-    gift = teks.startswith("gift:")
+    low = teks.lower()
+    gift = low.startswith("gift:") or "gift" in low
     msg = teks.removeprefix("gift:").strip()[:200]
     event = handle("kakak", msg, gift=gift)
     if event["type"] != "filtered":
