@@ -8,3 +8,12 @@ def on_saweria(payload):
     event=handle(user,msg,gift=True,platform="saweria"); event["type"]="sawer"; event["amount"]=amount; return event
 if __name__=="__main__":
     print(on_tiktok_gift("kakak")); print(on_saweria({"donator_name":"udin","amount_raw":10000,"message":"semangat"}))
+
+# Saweria verification, Python version of saweria-webhook-express method.
+# Stream key local in .env, never in Git.
+import hmac, hashlib
+def saweria_valid(p, signature, stream_key):
+    data = "".join(str(p.get(k, "")) for k in
+        ("version", "id", "amount_raw", "donator_name", "donator_email"))
+    expected = hmac.new(stream_key.encode(), data.encode(), hashlib.sha256).hexdigest()
+    return hmac.compare_digest(expected, signature or "")

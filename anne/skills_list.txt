@@ -140,6 +140,7 @@ family-history-research
 figma
 financial-modeler
 free-tools
+free_hosting_migration_check
 frontend-design
 frontend-ui-engineering
 full-output-enforcement
@@ -242,6 +243,7 @@ muse-video
 music-video-production
 newsletter-writer
 nz-business-english
+obs-websocket
 observability-and-instrumentation
 offers
 onboarding
@@ -335,6 +337,7 @@ rust-pro
 saas-security-essentials
 sales-enablement
 satire_lyric_translation
+saweria-webhook
 schema
 security-and-hardening
 security-auditor
@@ -394,6 +397,7 @@ threads-growth
 threejs-animation
 thumbnail-design
 thumbnail-maker
+tiktok-live
 tiktok-photo-mode
 tiktok-script
 translation-pro
