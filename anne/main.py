@@ -3,6 +3,15 @@ from anne_brain import anne_reply
 from chat_reader import handle, chat_queue, is_spam
 from anne_light import trigger_expression
 from tts_engine import synthesize
+import json, urllib.request
+
+def player_state(mode, text='', hold=8):
+    try:
+        data=json.dumps({'mode':mode,'text':text,'hold':hold}).encode()
+        req=urllib.request.Request('http://127.0.0.1:8000/state',data=data,headers={'Content-Type':'application/json'})
+        urllib.request.urlopen(req,timeout=1)
+    except Exception:
+        pass
 
 inbox = queue.Queue()
 
@@ -47,10 +56,13 @@ while True:
         jawab = event["reply"]
         if event["type"] == "gift":
             trigger_expression("gift")
+            player_state("gift", jawab, hold=10)
         else:
             jawab = anne_reply(event["user"], event["msg"], event["lang"], jawab)
             if is_spam(jawab):
                 jawab = "Hehe, Anne skip dulu yang itu ya."
+        if event["type"] != "gift":
+            player_state("talking", jawab, hold=8)
         ngomong(jawab, "gift" if event["type"] == "gift" else "")
         terakhir = time.monotonic()
     elif time.monotonic() - terakhir >= 180:
